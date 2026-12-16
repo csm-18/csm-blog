@@ -8,6 +8,7 @@ const {
 	title = 'csm — blog',
 	description = 'Notes, experiments, and guides from csm.',
 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
@@ -22,10 +23,10 @@ const {
 	<body>
 		<div class="site-shell">
 			<header class="site-header">
-				<a class="wordmark" href="/" aria-label="csm home">csm<span>.</span></a>
+				<a class="wordmark" href={`${base}/`} aria-label="csm home">csm<span>.</span></a>
 				<nav aria-label="Main navigation">
-					<a href="/">Home</a>
-					<a href="/blogs/">Blog</a>
+					<a href={`${base}/`}>Home</a>
+					<a href={`${base}/blogs/`}>Blog</a>
 				</nav>
 			</header>
 			<slot />

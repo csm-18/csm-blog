@@ -19,6 +19,12 @@ npm run build
 npm run preview
 ```
 
+## Deploy to GitHub Pages
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the site whenever changes are pushed to `main` (or when manually started from the Actions tab). It publishes the generated `dist/` folder to a `gh-pages` branch, creating that branch on the first successful deployment.
+
+To enable it in GitHub, open **Settings → Pages**, choose **Deploy from a branch**, then select `gh-pages` and `/(root)`. The site URL is `https://csm-18.github.io/csm-blog/`. The deployment build uses `/csm-blog` as Astro's base path; local development keeps `/` as its base.
+
 ## Write a blog post
 
 1. Add a Markdown file in `src/content/blog/`, such as `my-new-post.md`.
